@@ -25,18 +25,14 @@ inline float sign(float x) {
 
 class GardnerSynchronizer {
 private:
-    // ========================
-    // 定时环路状态
-    // ========================
+    // Synchronizer status
     float mu = 0.0f;          // 定时相位 [0,1)
     float omega;              // 定时频率 (samples per symbol 的倒数)
     float omega_nominal;      // 理想值
     float prev_input = 0;
     float error_lp = 0;
 
-    // ========================
-    // 环路参数（需要调）
-    // ========================
+    // Feedback parameters
     float kp_lock;
     float ki_lock;
     float kp_track;
@@ -44,12 +40,10 @@ private:
     float kp;                 // 比例增益
     float ki;                 // 积分增益
 
-    // ========================
-    // Gardner TED 所需样本
-    // ========================
-    float last_symbol = 0.0f; // x[k-1]
-    float mid_sample  = 0.0f; // x[k-1/2]
-    float curr_sample = 0.0f; // x[k]
+    // Gardner TED
+    float last_symbol = 0.0f;
+    float mid_sample  = 0.0f;
+    float curr_sample = 0.0f;
 
 public:
     explicit GardnerSynchronizer(float samples_per_symbol) {
